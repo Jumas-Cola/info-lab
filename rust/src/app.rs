@@ -2,7 +2,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
-use crate::models::User;
+use crate::models::{TwillUser, User};
 use crate::routes;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
@@ -12,6 +12,10 @@ pub fn configure() -> ApplicationBuilder {
         .with_providers(|providers| {
             providers.add(oxidize_laravel::OxidizeServiceProvider);
             providers.add(oxidize_laravel::PhpAuthServiceProvider::<User>::new());
+            // Twill-админка логинится отдельным guard'ом `twill_users` (таблица twill_users).
+            providers.add(
+                oxidize_laravel::PhpAuthServiceProvider::<TwillUser>::new().guard("twill_users"),
+            );
         })
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))

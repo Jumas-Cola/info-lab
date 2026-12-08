@@ -7,7 +7,7 @@ use laravel::http::{Json, Request};
 use oxidize_laravel::PhpAuth;
 use serde_json::{Value, json};
 
-use crate::models::User;
+use crate::models::{TwillUser, User};
 
 /// GET /oxidize/health
 pub async fn health() -> Json<Value> {
@@ -19,8 +19,19 @@ pub async fn health() -> Json<Value> {
 }
 
 /// GET /oxidize/whoami: the user logged in to the PHP app, or null for a guest.
-pub async fn whoami(auth: Inject<PhpAuth<User>>, request: Request) -> laravel::Result<Json<Value>> {
+///
+/// Два guard'а: `web` (таблица users) и `twill_users` (админка Twill) — сессия PHP читается
+/// обоими, поэтому виден любой из входов.
+pub async fn whoami(
+    auth: Inject<PhpAuth<User>>,
+    twill_auth: Inject<PhpAuth<TwillUser>>,
+    request: Request,
+) -> laravel::Result<Json<Value>> {
     let user = auth
+        .user(&request)
+        .await?
+        .map(|user| json!({ "id": user.id, "name": user.name }));
+    let twill_user = twill_auth
         .user(&request)
         .await?
         .map(|user| json!({ "id": user.id, "name": user.name }));
@@ -28,6 +39,7 @@ pub async fn whoami(auth: Inject<PhpAuth<User>>, request: Request) -> laravel::R
     Ok(Json(json!({
         "runtime": "rust",
         "user": user,
+        "twill_user": twill_user,
         "session": "shared",
     })))
 }
