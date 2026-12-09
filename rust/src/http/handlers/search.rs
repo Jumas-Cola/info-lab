@@ -88,7 +88,7 @@ pub async fn search(Query(params): Query<SearchQuery>) -> laravel::Result<Json<V
 
 /// Аналоги Twill `HasNesting::getNestedSlug`: slug'и ancestors от корня до страницы
 /// плюс собственный, пустые отбрасываются, разделитель — `/`.
-fn nested_slug(
+pub(crate) fn nested_slug(
     page_id: i64,
     by_id: &HashMap<i64, &Page>,
     slug_by_page: &HashMap<i64, &str>,

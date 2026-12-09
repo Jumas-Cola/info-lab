@@ -1,9 +1,11 @@
 use laravel::prelude::*;
-use crate::http::handlers::activities;
-use crate::http::handlers::oxidize;
-use crate::http::handlers::search;
+use crate::http::handlers::{activities, contact, home, oxidize, search};
+use crate::http::middleware::recaptcha;
 
 pub fn routes(route: &mut Router) {
+    // Порт HomeController (PHP): главная сайта, Inertia + Vue (handlers/home.rs).
+    route.get("/", home::index);
+
     route.get("/oxidize/health", oxidize::health);
     route.get("/oxidize/whoami", oxidize::whoami);
     // Порт SearchController (PHP): тот же путь и форма ответа, см. handlers/search.rs.
@@ -17,8 +19,13 @@ pub fn routes(route: &mut Router) {
     route.get("/activity/brython-interpreter", activities::brython_interpreter);
     route.get("/activity/logic-circuit", activities::logic_circuit);
 
-    // The PHP app serves this path; oxidize:install left the starter route out:
-    // route.get("/", welcome::show);
+    // Порт ContactUsController (PHP): recaptcha- middleware проверяет токен
+    // до хендлера, как alias 'recaptcha' в PHP-роуте.
+    route
+        .middleware(recaptcha)
+        .group(|route| {
+            route.post("/contact-us", contact::contact_us);
+        });
 
     // Requests no route here matches go to the PHP app in front-door mode (php artisan
     // oxidize:dev), through Oxidize's fallback. A fallback of your own would replace it.

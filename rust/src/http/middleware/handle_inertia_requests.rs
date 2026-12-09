@@ -3,6 +3,7 @@ use std::future::Future;
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 
+use crate::config::services::Recaptcha;
 use crate::models::{MenuLink, PageSlug, TwillBlock, TwillRelated};
 
 /// Locale, под которым резолвятся slug'и (PHP `APP_LOCALE=ru`).
@@ -95,6 +96,12 @@ impl inertia::Middleware for HandleInertiaRequests {
             logo => setting("logo"),
             footerText => setting("footerText"),
             links => menu_links,
+            // reCAPTCHA v3: site key нужна Vue-форме контакта (PHP view contact-us.blade.php).
+            recaptchaSiteKey => laravel::config()
+                .section::<Recaptcha>()
+                .site_key
+                .clone()
+                .unwrap_or_default(),
         })
     }
 

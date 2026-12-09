@@ -1,7 +1,9 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
+use crate::config::services::SmtpMailer;
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
+use crate::mail::SmtpTransport;
 use crate::models::{TwillUser, User};
 use crate::routes;
 
@@ -33,6 +35,18 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
+            });
+        })
+        .with_config(|config, _env| {
+            // Своя почта: PHP-сайт шлёт письма timeweb SMTP, а Laravel Rust поставляет
+            // только resend/ses/log/failover — регистрируем драйвер `smtp` с своим транспортом.
+            config.mail.add_mailer("smtp", laravel::config::mail::MailerConfig::custom("smtp"));
+        })
+        .with_services(|app| {
+            app.mail().extend("smtp", async |app, _mailer| {
+                let config = app.config().section::<SmtpMailer>();
+
+                Ok(SmtpTransport::from_config(config)?)
             });
         })
 }
