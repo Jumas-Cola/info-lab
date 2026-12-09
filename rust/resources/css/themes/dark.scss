@@ -1,0 +1,29 @@
+$color-mode-type: data;
+
+@include color-mode(dark) {
+  .text-dark {
+    --bs-text-opacity: 1;
+    color: rgba(var(--bs-light-rgb), var(--bs-text-opacity)) !important;
+  }
+
+  .services,
+  .about-us,
+  .event_box,
+  .fun-facts,
+  .team,
+  .testimonials,
+  .events,
+  .contact-us {
+    color: rgba(var(--bs-dark-rgb)) !important;
+  }
+
+  .events .section-heading h2 {
+    color: rgba(var(--bs-light-rgb)) !important;
+  }
+
+  @media (max-width: 992px) {
+    .page-main-content > .about-us .section-heading {
+      color: #fff;
+    }
+  }
+}

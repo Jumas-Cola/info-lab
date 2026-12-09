@@ -1,14 +1,13 @@
 import inertia from '@inertiajs/vite';
-import tailwindcss from '@tailwindcss/vite';
-import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
-import react from '@vitejs/plugin-react';
+import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
     lint: {
         ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
-        options: { denyWarnings: true, typeAware: true, typeCheck: true },
+        // Vue SFC не проходят type-aware lint (vue-tsc в стеке нет) — см. task-activities-rust-vue.
+        options: { denyWarnings: true, typeAware: false, typeCheck: false },
     },
     fmt: {
         printWidth: 120,
@@ -16,17 +15,20 @@ export default defineConfig({
         singleQuote: true,
         ignorePatterns: ['**/*.md', 'resources/views/**'],
     },
+    css: {
+        // В scholar/flex-slider.css остались IE-хаки вида `*height: 0` — lightningcss их отвергает,
+        // для современных браузеров они мёртвы, поэтому recover вместо правки копии css.
+        lightningcss: { errorRecovery: true },
+    },
     plugins: lazyPlugins(() => [
         laravel({
-            input: 'resources/js/app.tsx',
+            input: 'resources/js/app.ts',
             refresh: ['resources/views/**'],
             // The Rust server uses HTTP by default.
             detectTls: false,
         }),
         inertia(),
-        react(),
-        tailwindcss(),
-        wgslVitePlugin(),
+        vue(),
     ]),
     server: {
         host: 'localhost',
