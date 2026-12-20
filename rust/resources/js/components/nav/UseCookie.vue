@@ -13,7 +13,7 @@ function setUseCookieShow(show: boolean) {
 <template>
     <div>
         <div
-            v-show="useCookieShow"
+            v-if="useCookieShow"
             class="position-fixed bottom-0 end-0 p-3 w-100 bg-primary fs-5 text-white d-flex justify-content-center"
             style="z-index: 5"
         >

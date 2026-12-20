@@ -77,16 +77,10 @@ async function checkAnswers(): Promise<void> {
                         />
                     </div>
                     <div>
-                        <div
-                            v-show="results[question.id] === false"
-                            class="d-flex bg-danger text-white rounded-pill p-2"
-                        >
+                        <div v-if="results[question.id] === false" class="d-flex bg-danger text-white rounded-pill p-2">
                             <i class="bi bi-x-octagon me-1"></i> Неправильно
                         </div>
-                        <div
-                            v-show="results[question.id] === true"
-                            class="d-flex bg-success text-white rounded-pill p-2"
-                        >
+                        <div v-if="results[question.id] === true" class="d-flex bg-success text-white rounded-pill p-2">
                             <i class="bi bi-check-circle me-1"></i> Правильно
                         </div>
                     </div>
