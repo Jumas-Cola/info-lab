@@ -196,7 +196,8 @@ async fn site_sections(
     let child_ids: Vec<i64> = children.iter().map(|child| child.id).collect();
     let child_set: std::collections::HashSet<i64> = child_ids.iter().copied().collect();
     let mediables = TwillMediable::query()
-        .filter(TwillMediable::mediable_type.eq("A17\\Twill\\Models\\Block"))
+        // Twill Block::getMorphClass() возвращает `blocks`, а не FQCN класса.
+        .filter(TwillMediable::mediable_type.eq("blocks"))
         .filter(TwillMediable::role.eq("highlight"))
         .filter(TwillMediable::crop.eq("mobile"))
         .get()
@@ -228,7 +229,7 @@ async fn site_sections(
 
     // Связи блока с страницами (related 'page' у roadmap, 'pageAbout' у главной).
     let relateds = TwillRelated::query()
-        .filter(TwillRelated::subject_type.eq("A17\\Twill\\Models\\Block"))
+        .filter(TwillRelated::subject_type.eq("blocks"))
         .get()
         .await
         .unwrap_or_default();
