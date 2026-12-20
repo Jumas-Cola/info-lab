@@ -3432,6 +3432,7 @@ dependencies = [
  "thiserror",
  "tokio",
  "tracing",
+ "unicode-width",
 ]
 
 [[package]]

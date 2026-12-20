@@ -1,5 +1,5 @@
 use laravel::prelude::*;
-use crate::http::handlers::{activities, contact, home, oxidize, search};
+use crate::http::handlers::{activities, contact, home, oxidize, pages, search, test_check};
 use crate::http::middleware::recaptcha;
 
 pub fn routes(route: &mut Router) {
@@ -10,6 +10,13 @@ pub fn routes(route: &mut Router) {
     route.get("/oxidize/whoami", oxidize::whoami);
     // Порт SearchController (PHP): тот же путь и форма ответа, см. handlers/search.rs.
     route.get("/search", search::search);
+
+    // Публичные страницы Twill: индекс и вложенные slug'и (PHP-роуты остаются rollback).
+    route.get("/pages", pages::index);
+    route.get("/pages/{*slug}", pages::show);
+    // Квиз перенесён из PHP fallback: общая session cookie с PHP отсутствует,
+    // и PHP отвечал 419 на XSRF-токене Rust-сессии.
+    route.post("/test-check", test_check::test_check);
 
     // Активности: Blade-шаблоны → Inertia + Vue (см. handlers/activities.rs).
     route.get("/activity/game-of-life", activities::game_of_life);

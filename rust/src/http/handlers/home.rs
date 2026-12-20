@@ -321,7 +321,7 @@ async fn site_sections(
 
 /// Glide-URL обложки: базовый путь `img`, параметры fm/q/fit затем crop
 /// (порядок query как в PHP: array_replace(default_params, getCrop(...))).
-fn glide_cover_url(app_url: &str, media: &TwillMedia, pivot: Option<&TwillMediable>) -> String {
+pub(crate) fn glide_cover_url(app_url: &str, media: &TwillMedia, pivot: Option<&TwillMediable>) -> String {
     let crop = pivot.and_then(|row| {
         match (row.crop_w, row.crop_h, row.crop_x, row.crop_y) {
             (Some(w), Some(h), Some(x), Some(y)) => Some(format!("{w},{h},{x},{y}")),
