@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Validator;
 use TeaRiot\YandexGpt\Cloud;
 use TeaRiot\YandexGpt\Methods\Completion;
 
-class AiTeacherController extends Controller
+class AiTeacherController
 {
     private Cloud $yandexGpt;
 
@@ -17,13 +17,6 @@ class AiTeacherController extends Controller
     {
         $this->folderId = config('yandex-gpt.folder_id');
         $this->yandexGpt = new Cloud(config('yandex-gpt.oauth_token'), $this->folderId);
-
-        parent::__construct();
-    }
-
-    public function index()
-    {
-        return view('ai-teacher');
     }
 
     public function send(AiTeacherRequest $request)

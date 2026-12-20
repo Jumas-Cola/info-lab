@@ -9,16 +9,19 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_admin_login_page_returns_a_successful_response(): void
     {
-        // Базовый Controller подтягивает настройки Twill, поэтому нужна залитая БД.
         $this->seed();
 
+        $response = $this->get('/admin/login');
+
+        $response->assertOk();
+    }
+
+    public function test_php_does_not_serve_public_home_anymore(): void
+    {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertNotFound();
     }
 }

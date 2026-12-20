@@ -13,10 +13,10 @@ class MenuLinkSeeder extends Seeder
         /** @var MenuLinkRepository $links */
         $links = app(MenuLinkRepository::class);
 
-        // View nav.menu вызывает getRelated('page')->first()->slug — без привязки меню упадёт.
+        // Статические пункты (Главная, Лабораторные работы, Активности, Статьи)
+        // строятся в навигации Rust; здесь только дополнительные ссылки.
         $map = [
             'О проекте' => 'o-proekte',
-            'Лабораторные работы' => 'laboratornye',
             'Ученикам' => 'uchenikam',
         ];
 

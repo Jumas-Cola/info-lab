@@ -19,9 +19,7 @@ export default defineConfig({
       input: [
         'resources/css/app.scss',
         'resources/css/simulator/simstyle.css',
-        'resources/js/app.js',
         'resources/js/codemirror.js',
-        'resources/js/simulator/simulator.js',
       ],
       refresh: true,
     }),

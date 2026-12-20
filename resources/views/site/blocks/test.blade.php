@@ -77,7 +77,7 @@
             errors: {},
             results: {},
             stats: null,
-            checkAnswersUrl: "{{ route('test-check') }}",
+            checkAnswersUrl: "{{ url('/test-check') }}",
             allAnswered: false,
             testId: {{ $block->id }},
             questions: @json($block->questions),
