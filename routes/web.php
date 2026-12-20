@@ -1,10 +1,4 @@
 <?php
 
-use App\Http\Controllers\AiTeacherController;
-use Illuminate\Support\Facades\Route;
-
-Route::prefix('activity')->name('activity.')->group(function () {
-    Route::post('ai-teacher/chat', [AiTeacherController::class, 'send'])
-        ->middleware('throttle:20,1')
-        ->name('ai-teacher.chat');
-});
+// All public routes are served by the Rust application (see rust/src/routes/web.rs).
+// PHP keeps Twill admin, /img media responses and Oxidize framework routes.

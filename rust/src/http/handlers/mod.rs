@@ -1,4 +1,5 @@
 pub mod activities;
+pub mod ai_teacher;
 pub mod contact;
 pub mod home;
 pub mod oxidize;

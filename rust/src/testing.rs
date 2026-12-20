@@ -24,6 +24,8 @@ pub fn configure() -> ApplicationBuilder {
             ("SESSION_DRIVER", "memory"),
             ("SMS_SENDER", "log"),
             ("WORKFLOW_STORE", "memory"),
+            ("YANDEX_GPT_OAUTH_TOKEN", "test-oauth-token"),
+            ("YANDEX_GPT_FOLDER_ID", "test-folder-id"),
         ])
         .refresh_database()
 }

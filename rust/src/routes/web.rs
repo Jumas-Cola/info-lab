@@ -1,5 +1,9 @@
 use laravel::prelude::*;
-use crate::http::handlers::{activities, contact, home, oxidize, pages, search, test_check};
+use oxidize_laravel::PhpThrottle;
+
+use crate::http::handlers::{
+    activities, ai_teacher, contact, home, oxidize, pages, search, test_check,
+};
 use crate::http::middleware::recaptcha;
 
 pub fn routes(route: &mut Router) {
@@ -25,6 +29,11 @@ pub fn routes(route: &mut Router) {
     route.get("/activity/normal-algo", activities::normal_algo);
     route.get("/activity/brython-interpreter", activities::brython_interpreter);
     route.get("/activity/logic-circuit", activities::logic_circuit);
+
+    // Порт AiTeacherController (PHP): AI-чат с Yandex GPT, throttle:20,1.
+    route
+        .post("/activity/ai-teacher/chat", ai_teacher::chat)
+        .middleware(PhpThrottle::new(20, 1));
 
     // Порт ContactUsController (PHP): recaptcha- middleware проверяет токен
     // до хендлера, как alias 'recaptcha' в PHP-роуте.

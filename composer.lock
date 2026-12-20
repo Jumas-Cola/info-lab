@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4eb68b6660fb172ba653b4f0db1117e4",
+    "content-hash": "db1ce3f5bc755db0c76cb3401fc24d08",
     "packages": [
         {
             "name": "area17/twill",
@@ -2324,54 +2324,6 @@
             },
             "time": "2026-12-06T15:45:28+00:00",
             "published-time": "2026-12-06T15:54:43+00:00"
-        },
-        {
-            "name": "jumas-cola/php-yandex-gpt",
-            "version": "1.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Jumas-Cola/php-yandex-gpt.git",
-                "reference": "597ec611f2be5e3d8181a4e8858d590f7c4c7b22"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Jumas-Cola/php-yandex-gpt/zipball/597ec611f2be5e3d8181a4e8858d590f7c4c7b22",
-                "reference": "597ec611f2be5e3d8181a4e8858d590f7c4c7b22",
-                "shasum": ""
-            },
-            "require": {
-                "ext-curl": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "php": ">=7.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "TeaRiot\\YandexGpt\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "TeaRiot",
-                    "email": "teaRiot@yandex.ru"
-                }
-            ],
-            "description": "A PHP library for seamless interaction with Yandex GPT (Generative Pre-trained Transformer) API, providing text generation, tokenization, and embedding functionalities.",
-            "homepage": "https://github.com/jumas-cola/php-yandex-gpt",
-            "keywords": [
-                "Yandex GPT",
-                "yandex"
-            ],
-            "support": {
-                "source": "https://github.com/Jumas-Cola/php-yandex-gpt/tree/1.0.1"
-            },
-            "time": "2024-11-02T02:45:14+00:00",
-            "published-time": "2024-11-02T02:56:26+00:00"
         },
         {
             "name": "kalnoy/nestedset",

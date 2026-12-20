@@ -16,6 +16,16 @@ pub struct Recaptcha {
     pub secret_key: Option<String>,
 }
 
+/// Ключи Yandex GPT (PHP config/yandex-gpt.php): OAuth-токен и каталог
+/// для получения IAM-токена и вызова completion.
+#[derive(Debug, Clone, Section)]
+pub struct YandexGpt {
+    #[env("YANDEX_GPT_OAUTH_TOKEN")]
+    pub oauth_token: Option<String>,
+    #[env("YANDEX_GPT_FOLDER_ID")]
+    pub folder_id: Option<String>,
+}
+
 /// Параметры timeweb SMTP для кастомного почтового транспорта (`MAIL_MAILER=smtp`):
 /// transport'у нужны хост/порт/логин/пароль, PHP берёт те же переменные.
 #[derive(Debug, Clone, Section)]
