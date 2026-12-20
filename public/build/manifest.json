@@ -8,12 +8,12 @@
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
   },
   "resources/css/app.scss": {
-    "file": "assets/app-yV-MrLvL.css",
+    "file": "assets/app-ButhtFt5.css",
     "src": "resources/css/app.scss",
     "isEntry": true
   },
   "resources/css/simulator/simstyle.css": {
-    "file": "assets/simstyle-By3Wdabp.css",
+    "file": "assets/simstyle-nOmU_zkR.css",
     "src": "resources/css/simulator/simstyle.css",
     "isEntry": true
   },
@@ -102,7 +102,7 @@
     "src": "resources/images/contact-dec-02.png"
   },
   "resources/js/codemirror.js": {
-    "file": "assets/codemirror-BxZPyTg9.js",
+    "file": "assets/codemirror-l0Z4w9BP.js",
     "name": "codemirror",
     "src": "resources/js/codemirror.js",
     "isEntry": true
